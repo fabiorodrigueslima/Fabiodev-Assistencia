@@ -1,0 +1,112 @@
+/* Liga o Tailwind no projeto */
+@import "tailwindcss";
+
+/*
+  CORES DA MARCA FABIODEV (tiradas da logo)
+  Cada cor aqui vira uma "palavra" que dá para usar no código.
+  Exemplo: bg-azul = fundo azul | text-marinho = texto azul-marinho
+*/
+@theme {
+  --color-ciano: #2cc5fc;       /* azul claro, parte de cima do símbolo </> */
+  --color-azul: #0085fe;        /* azul do meio do símbolo */
+  --color-azul-escuro: #043ad3; /* azul escuro, parte de baixo do símbolo */
+  --color-marinho: #05083a;     /* cor do nome "Fábio Rodrigues Dev" */
+  --color-azul-fundo: #eaf6ff;  /* azul bem clarinho, para fundos e ícones */
+  --color-whats: #25d366;       /* verde do WhatsApp (só nos botões de WhatsApp) */
+  --color-whats-escuro: #1da851;/* verde mais escuro, quando passa o mouse */
+
+  --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+
+  /* ===== ANIMAÇÕES =====
+     Cada linha vira uma classe. Exemplo: animate-flutuar */
+  --animate-flutuar: flutuar 6s ease-in-out infinite;
+  --animate-bolha: bolha 18s ease-in-out infinite;
+  --animate-brilho: brilho 3.5s ease-in-out infinite;
+  --animate-pulso: pulso 2.2s ease-out infinite;
+  --animate-pulso-botao: pulso-botao 2.4s ease-out infinite;
+  --animate-degrade: degrade 6s ease infinite;
+}
+
+/* Sobe e desce devagar (cartões que "flutuam") */
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Mancha colorida que passeia no fundo */
+@keyframes bolha {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(40px, -30px) scale(1.1); }
+  66% { transform: translate(-30px, 20px) scale(0.95); }
+}
+
+/* Faixa de luz que passa por cima do botão */
+@keyframes brilho {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  60%, 100% { transform: translateX(260%) skewX(-20deg); }
+}
+
+/* Onda que sai do botão do WhatsApp */
+@keyframes pulso {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+/* Onda mais discreta, para botões largos */
+@keyframes pulso-botao {
+  0% { transform: scale(1); opacity: 0.45; }
+  100% { transform: scale(1.06, 1.35); opacity: 0; }
+}
+
+/* Degradê que "anda" no texto */
+@keyframes degrade {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Regras gerais do site */
+html {
+  scroll-behavior: smooth; /* rolagem suave quando clica num link do menu */
+}
+
+body {
+  @apply bg-white font-sans text-marinho antialiased;
+}
+
+/*
+  REVELAR AO ROLAR
+  Os elementos começam invisíveis e um pouco para baixo.
+  Quando aparecem na tela, o componente <Revelar> coloca a classe "visivel".
+*/
+.revelar {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.revelar.visivel {
+  opacity: 1;
+  transform: none;
+}
+
+/* Fundo quadriculado bem fraquinho (dá um ar de "tecnologia") */
+.fundo-grade {
+  background-image:
+    linear-gradient(rgba(4, 58, 211, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(4, 58, 211, 0.06) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/*
+  ACESSIBILIDADE: algumas pessoas passam mal com animações
+  e desligam isso no celular ou no computador.
+  Aqui a gente respeita essa escolha e desliga os movimentos.
+*/
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .revelar { opacity: 1; transform: none; }
+}
