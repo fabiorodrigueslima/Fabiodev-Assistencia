@@ -11,10 +11,8 @@ import { IconeCheck, IconeEscudo, IconePause, IconePlay } from './Icones'
 
 export function VideoConserto() {
   const videoRef = useRef<HTMLVideoElement>(null)
-  // Se a pessoa desligou animações no aparelho, o vídeo começa parado
-  const [tocando, setTocando] = useState(
-    () => !window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  )
+  // tocando = o vídeo está rodando? (muda sozinho quando o vídeo toca ou pausa)
+  const [tocando, setTocando] = useState(true)
 
   // Quando o site abre: liga o vídeo (sem som).
   // Precisamos fazer isso aqui porque o React às vezes não deixa o vídeo
@@ -30,7 +28,7 @@ export function VideoConserto() {
     }
 
     video.muted = true
-    video.play().catch(() => setTocando(false)) // se o navegador bloquear, mostra o botão de "tocar"
+    video.play().catch(() => setTocando(false)) // se o navegador bloquear, o botão mostra "tocar"
   }, [])
 
   // Botão de pausar e continuar
@@ -39,10 +37,8 @@ export function VideoConserto() {
     if (!video) return
     if (video.paused) {
       video.play().catch(() => setTocando(false))
-      setTocando(true)
     } else {
       video.pause()
-      setTocando(false)
     }
   }
 
@@ -67,6 +63,9 @@ export function VideoConserto() {
           playsInline
           preload="metadata"
           aria-label="Vídeo mostrando o conserto de celular, notebook e computador"
+          // Quando o vídeo toca ou pausa, o botão muda sozinho
+          onPlay={() => setTocando(true)}
+          onPause={() => setTocando(false)}
         />
 
         {/* Botão de pausar */}

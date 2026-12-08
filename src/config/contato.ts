@@ -4,6 +4,12 @@
 
 export const contato = {
   nomeDoSite: 'FabioDev Assistência Técnica',
+  nomeDoDono: 'Fábio Rodrigues',
+
+  // ENDEREÇO DO SITE NA INTERNET (domínio), sem barra no final.
+  // Ele é usado pelo Google, pelas IAs e na prévia do link no WhatsApp.
+  // ⚠️ Troque pelo seu domínio de verdade. Exemplo: 'https://fabiodev.com.br'
+  siteUrl: 'https://SEU-DOMINIO.com.br',
 
   // Número do WhatsApp do jeito que as PESSOAS leem
   whatsappTexto: '(61) 98172-6018',

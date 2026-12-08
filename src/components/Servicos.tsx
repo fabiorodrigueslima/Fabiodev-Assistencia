@@ -1,58 +1,19 @@
 import type { ReactNode } from 'react'
+import { servicos, type Servico } from '../dados/servicos'
 import { linkWhatsApp } from '../utils/whatsapp'
 import { Revelar } from './Revelar'
 import { IconeCelular, IconeCheck, IconeComputador, IconeNotebook, IconeWhatsApp } from './Icones'
 
 // SEÇÃO 2 — SERVIÇOS
 // Os 3 cards (Celular, Computador e Notebook).
-// Para MUDAR um serviço: edite a lista "exemplos" do card.
-// Para TIRAR um serviço que você não faz: apague a linha dele.
+// A LISTA de serviços fica em: src/dados/servicos.ts
 
-type Servico = {
-  titulo: string
-  icone: ReactNode
-  exemplos: string[]
-  mensagem: string // mensagem que já vai escrita no WhatsApp
+// Qual ícone usar para cada aparelho
+const icones: Record<Servico['chave'], ReactNode> = {
+  celular: <IconeCelular className="h-8 w-8" />,
+  computador: <IconeComputador className="h-8 w-8" />,
+  notebook: <IconeNotebook className="h-8 w-8" />,
 }
-
-const servicos: Servico[] = [
-  {
-    titulo: 'Celular',
-    icone: <IconeCelular className="h-8 w-8" />,
-    exemplos: [
-      'Troca de tela',
-      'Troca de bateria',
-      'Conector de carga',
-      'Celular lento ou travando',
-      'Formatação e atualização',
-    ],
-    mensagem: 'Olá, Fabio! Vim pelo site e quero um orçamento para conserto de CELULAR.',
-  },
-  {
-    titulo: 'Computador',
-    icone: <IconeComputador className="h-8 w-8" />,
-    exemplos: [
-      'Formatação e instalação do Windows',
-      'Limpeza interna',
-      'Computador lento',
-      'Instalação de programas',
-      'Troca de peças (memória, SSD, fonte)',
-    ],
-    mensagem: 'Olá, Fabio! Vim pelo site e quero um orçamento para conserto de COMPUTADOR.',
-  },
-  {
-    titulo: 'Notebook',
-    icone: <IconeNotebook className="h-8 w-8" />,
-    exemplos: [
-      'Troca de tela',
-      'Troca de teclado',
-      'Troca de bateria',
-      'Limpeza e troca de pasta térmica',
-      'Formatação e notebook lento',
-    ],
-    mensagem: 'Olá, Fabio! Vim pelo site e quero um orçamento para conserto de NOTEBOOK.',
-  },
-]
 
 export function Servicos() {
   return (
@@ -80,7 +41,7 @@ export function Servicos() {
               <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-gradient-to-r from-ciano to-azul-escuro transition-transform duration-500 group-hover:scale-x-100" aria-hidden="true" />
               {/* Ícone com fundo colorido */}
               <span className="flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-ciano to-azul-escuro text-white shadow-lg shadow-azul/30 transition duration-300 group-hover:-rotate-6 group-hover:scale-110">
-                {servico.icone}
+                {icones[servico.chave]}
               </span>
 
               <h3 className="mt-5 text-2xl font-bold text-marinho">{servico.titulo}</h3>

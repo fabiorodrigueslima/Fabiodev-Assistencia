@@ -13,6 +13,7 @@ import { VideoConserto } from './VideoConserto'
 const linksDoMenu = [
   { texto: 'Serviços', link: '#servicos' },
   { texto: 'Como funciona', link: '#como-funciona' },
+  { texto: 'Dúvidas', link: '#duvidas' },
   { texto: 'Orçamento', link: '#orcamento' },
 ]
 
