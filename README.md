@@ -4,6 +4,8 @@ Site de uma página (landing page) do meu serviço de **conserto de celular, com
 
 O cliente vê os serviços, assiste ao vídeo e pede o orçamento grátis direto pelo **WhatsApp**.
 
+🌐 **Site no ar:** https://conserto.fabiorodriguesdev.com.br
+
 ---
 
 ## O que o site tem
